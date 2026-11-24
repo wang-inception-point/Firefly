@@ -4405,20 +4405,9 @@ docx (ZIP)
 
 ---
 
-### 11.修复建议
 
-| # | 做法 |
-|---|---|
-| 1 | 解析器显式禁用外部实体与 DTD：`etree.XMLParser(resolve_entities=False, no_network=True, load_dtd=False)`，或用 `defusedxml` |
-| 2 | 不要用默认 `lxml.etree.fromstring` 解析上传文件里的 XML |
-| 3 | 校验 docx 结构：只允许预期的 ZIP 条目，拒绝带 `DOCTYPE` 的 XML |
-| 4 | 元数据不要直接拼 HTML，至少做转义（顺带防 XSS） |
-| 5 | 在低权限容器里解析文档，敏感文件（`/flag`、`/proc/self/environ`、云元数据）不可读 |
-| 6 | 只需要作者名时，用受限解析器只读 `dc:creator`，别把整个 OOXML 包丢给通用解析器 |
 
----
-
-### 12.XXE 知识点小结
+### 11.XXE 知识点小结
 
 | 考点 | 要点 |
 |---|---|
