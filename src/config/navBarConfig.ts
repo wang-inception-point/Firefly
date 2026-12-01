@@ -16,11 +16,22 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 	// 主页
 	links.push(LinkPresets.Home);
 
-	// 周报
+	// 周报及其子菜单
 	links.push({
-    name: "周报",
-    url: "/series/",
-    icon: "material-symbols:calendar-today",
+		name: "周报",
+		url: "#",
+		icon: "material-symbols:calendar-today",
+		children: [
+			// 全部系列（周报汇总）
+			LinkPresets.Series,
+
+			// Web 方向学习笔记
+			{
+				name: "web笔记",
+				url: "/posts/xss-payload-cheatsheet/",
+				icon: "material-symbols:menu-book",
+			},
+		],
 	});
 
 
