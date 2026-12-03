@@ -125,7 +125,7 @@ export function renderTocItemHTML(item: TocItem): string {
 			  <div class="toc-badge ${item.badgeKind === "index" ? "toc-badge-index" : ""}">
             ${renderBadgeInnerHTML(item)}
           </div>
-			  <div class="toc-label ${item.labelPrimary ? "toc-label-primary" : "toc-label-secondary"}">${item.text}</div>
+			  <div class="toc-label ${item.labelPrimary ? "toc-label-primary" : "toc-label-secondary"}">${escaped}</div>
         </a>
       `;
 }
