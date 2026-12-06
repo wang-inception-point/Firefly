@@ -13,28 +13,70 @@ image: ./images/cover3.jpg
      注：主题的文章卡片（#post-container.card-base）带 overflow:hidden，站内无法真正吸顶；
      VS Code 的 Markdown 预览里 sticky 生效，站内则固定显示在文章开头。 -->
 <div style="position:sticky;top:0;z-index:30;display:flex;flex-wrap:nowrap;gap:0.5rem;align-items:center;overflow-x:auto;padding:0.55rem 0.6rem;margin:0 0 1.25rem;background:color-mix(in srgb, Canvas 86%, transparent);border:1px solid color-mix(in srgb, CanvasText 16%, transparent);border-radius:0.75rem;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:0.85rem;line-height:1;">
-<span style="flex:none;font-weight:700;color:CanvasText;opacity:0.7;padding:0 0.25rem;">章节导航</span>
-<a href="#本周总结" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">本周总结</a>
-<a href="#一ctfshow-sql" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">一.CTFshow SQL</a>
-<a href="#二ctf" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">二.ctf+</a>
-<a href="#三geek" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">三.Geek</a>
-<a href="#四ctfshow" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">四.CTFshow</a>
-<a href="#week4" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">WEEK4</a>
-<a href="#week5" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">WEEK5</a>
-<a href="#week6" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">WEEK6</a>
-<a href="#week-7" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">WEEK7</a>
+<span style="flex:none;font-weight:700;color:CanvasText;opacity:0.7;padding:0 0.25rem;">题目导航</span>
+<a href="#171题" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">171题</a>
+<a href="#172题" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">172题</a>
+<a href="#173题" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">173题</a>
+<a href="#第-1-题-web-rce-命令执行-终端特殊字符" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">第 1 题 Web RCE 命令执行 终端特殊字符</a>
+<a href="#第-2-题-web-rce-php-代码执行函数" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">第 2 题 Web RCE PHP 代码执行函数</a>
+<a href="#第-3-题-web-rce-7-字符限制命令执行" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">第 3 题 Web RCE 7 字符限制命令执行</a>
+<a href="#第-4-题-web-基础-token-验证-base64" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">第 4 题 Web 基础 Token 验证-Base64</a>
+<a href="#第-5-题-web-反序列化-php-反序列化" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">第 5 题 Web 反序列化 PHP 反序列化</a>
+<a href="#一保卫玉米" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">一.保卫玉米</a>
+<a href="#二ezphp文件写入漏洞" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">二.ezphp(文件写入漏洞)</a>
+<a href="#三-术之尽头" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">三 术之尽头</a>
+<a href="#四-丹特丽安の書架藏书检索" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">四 丹特丽安の書架（藏书检索）</a>
+<a href="#五-ezpop" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">五 ezpop</a>
+<a href="#78题" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">78题</a>
+<a href="#79题" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">79题</a>
+<a href="#80题" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">80题</a>
+<a href="#81题" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">81题</a>
+<a href="#82题条件竞争文件包含" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">82题(条件竞争文件包含)</a>
+<a href="#geek" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">Geek</a>
+<a href="#ez_phar" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">ez_phar</a>
+<a href="#大蒜哥" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">大蒜哥</a>
+<a href="#ctfshow-php特性" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">ctfshow php特性</a>
+<a href="#89-正则简单题" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">89 正则（简单题）</a>
+<a href="#90简单题" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">90（简单题）</a>
+<a href="#91" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">91</a>
+<a href="#92简单题" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">92（简单题）</a>
+<a href="#93简单题" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">93（简单题）</a>
+<a href="#94" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">94</a>
+<a href="#95简单题" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">95（简单题）</a>
+<a href="#96" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">96</a>
+<a href="#97" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">97</a>
+<a href="#98" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">98</a>
+<a href="#99" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">99</a>
+<a href="#151基础" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">151（基础）</a>
+<a href="#152" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">152</a>
+<a href="#153" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">153</a>
+<a href="#154" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">154</a>
+<a href="#156" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">156</a>
+<a href="#157" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">157</a>
+<a href="#158" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">158</a>
+<a href="#159" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">159</a>
+<a href="#五邻里交换所-php2shell" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">五.邻里交换所 php2shell</a>
+<a href="#六hyw工业-docx-元数据-xxe" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">六.hyw工业 DOCX 元数据 XXE</a>
+<a href="#agent搭建训练本地与线上" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">agent搭建训练本地与线上</a>
+<a href="#七2025新春挑战赛-入侵分析web-插件漏洞-cve-2020-25213" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">七.2025新春挑战赛-入侵分析（Web-插件漏洞 CVE-2020-25213）</a>
+<a href="#八极客大挑战-2023-web-n00b_uploadweb-文件上传-rce" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">八.极客大挑战 2023 web-n00b_Upload（Web-文件上传 RCE）</a>
+<a href="#九ctfshow-web4web-文件包含-lfi" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">九.ctfshow web4（Web-文件包含 LFI）</a>
+<a href="#十ctfshow-web7web-sql注入-union-联合注入" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">十.ctfshow web7（Web-SQL注入 UNION 联合注入）</a>
+<a href="#十一ctfshow-红包题第六弹web-条件竞争-toctou" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">十一.ctfshow 红包题第六弹（Web-条件竞争 TOCTOU）</a>
+<a href="#316" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">316</a>
+<a href="#317" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">317</a>
+<a href="#318" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">318</a>
+<a href="#319" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">319</a>
+<a href="#ctfextract--trim--phpinput" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">ctf+：extract + trim + php://input</a>
+<a href="#捕鱼达人-fishjoydasctf" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">捕鱼达人 fishjoy（DASCTF）</a>
 </div>
 
 
-## 本周总结
-
-本周主要围绕 CTF Web 方向展开：完成 CTFshow SQL 注入 171–173 题，ctf+ 平台 5 道（RCE 命令执行、代码执行、Token 验证、反序列化等），以及 Geek 平台 5 道（保卫玉米、ezphp、术之尽头、丹特丽安の書架藏书检索、ezpop）。每道题都整理了思路、payload 和踩坑记录，方便后续复盘。
 # php学习文档&&wp
 
 ***
 ## 目录
 
-- [本周总结](#本周总结)
 - [一.CTFshow SQL](#一ctfshow-sql)
   - [171 题](#171题)
   - [172 题](#172题)
@@ -97,20 +139,9 @@ image: ./images/cover3.jpg
     - [317](#317)
     - [2.payload脚本](#2payload脚本)
   - [318](#318)
-    - [1.为什么轮到 svg](#1为什么轮到-svg)
-    - [2.payload 与每一段的作用](#2payload-与每一段的作用)
-    - [3.为什么不用 location.href](#3为什么不用-locationhref)
-    - [4.svg 的 onload 和 img 的 onload 不是一回事](#4svg-的-onload-和-img-的-onload-不是一回事)
-    - [5.简记](#5简记)
   - [319](#319)
-    - [1.先试什么](#1先试什么)
-    - [2.payload 与每一段的作用](#2payload-与每一段的作用-1)
-    - [3.为什么 `<input autofocus onfocus>` 能成](#3为什么-input-autofocus-onfocus-能成)
-    - [4.为什么 `<body onload>` 也能成（这个最容易懵）](#4为什么-body-onload-也能成这个最容易懵)
-    - [5.两个放一起比](#5两个放一起比)
-    - [6.`<img>` 被拦之后怎么换](#6img-被拦之后怎么换)
-    - [7.简记](#7简记-1)
   - [ctf+：extract + trim + php://input](#ctfextract--trim--phpinput)
+  - [捕鱼达人 fishjoy（DASCTF）](#捕鱼达人-fishjoydasctf)
 
 ---
 #  一.CTFshow SQL 
@@ -5565,7 +5596,7 @@ http://127.0.0.1 / target.php ? key=ctfshow_bot_key
 
 它不等网络、不等 load、也不等用户点，**解析到这个标签就跑**，这是盲打里最稳的一类。
 
-### 4.为什么 `<body onload>` 也能成（这个最容易懵）
+### 4.为什么 `<body onload>` 也能成（容易懵）
 
 页面上本来就有 body，我这段 payload 是被拼在 `<div>` 里面的，等于文档里出现了第二个 `<body>`。HTML 解析器遇到重复的 body **不会新建元素**，而是把新标签上的属性**合并**进已有的那个 body（已经有的同名属性不覆盖）。
 
@@ -5616,7 +5647,9 @@ if (isset($wsf)) {      // ③ 这里的 $wsf 就是 URL 里的 wsf
 那就成了“if (isset(\$wsf))”的开关 + “if (\$xmm == \$wsf)”的比较值
 若此时刚好\$xum=AAA那么就绕过了
 </font>
+
 ##### 2.isset解释
+
 ```
 isset($x) 判断变量是否“已声明且值不为 null”，返回 true / false。
 
@@ -5627,6 +5660,7 @@ isset($x) 判断变量是否“已声明且值不为 null”，返回 true / fal
 ```
 
 ##### 3.empty解释
+
 ```
 empty($x)：判断变量是否“为空”，返回 true 的情况包括——未定义、null、""、"0"、0、0.0、false、[]。
 
@@ -5664,8 +5698,11 @@ trim() = 删掉字符串首尾的空白类字符
 $xmm = trim(file_get_contents($zm));   // 读到的内容 → 削掉首尾空白
 ```
 trim 只削“首尾”的空白字符，中间的永远不动；本题里它让 body 末尾的换行不影响比较结果。
+
 ### 2.综上其实题目就好解了，刚开始解不出来是因为不甚了解“trim和 extract函数”
+
 ### 3.步骤，简述：
+
 我们需要让file_get_contents里的\$变量=AAA（随便一个的都行）
 <font color="red">这时就可以用php://input,这样当
 \$变量=php://input时就可以让它去找body里的东西这时我再在body里构建AAA ,那么\$zm=AAA；z这样就闭环了。至于本题的
@@ -5691,4 +5728,109 @@ POST /index.php?wsf=AAA&zm=php://input&xlq=AAA&fn=php://input HTTP/1.1
 ```
 因为extract()所以wsf=》\$wsf=AAA,其余一样
 这样在url里面构造了就能得出答案
+
 ![ctf+ 回显](image-112.png)
+
+
+
+## 捕鱼达人 fishjoy（DASCTF）
+
+### 1.题目与入口
+
+纯静态 H5 捕鱼游戏，无登录、无接口、无后端交互。首页 1965 字节，全是 meta 和内联 CSS，逻辑都在 `<script src>` 引用的 JS 里：
+
+```
+js/quark.base-1.0.0.alpha.min.js    ← Quark 游戏引擎
+fishjoy.game.js                      ← 主逻辑
+src/views/Player.js                  ← 玩家对象（flag 就在这里）
+src/views/Fish.js / Cannon.js / Bullet.js / Num.js
+src/R.js / Utils.js / fishjoy.js / FishManager.js / FishGroup.js
+```
+
+flag 在前端，F12 控制台就能打。
+
+### 2.源码里的两条 alert
+
+`src/views/Player.js` 的 `updateCoin()`：
+
+```js
+Player.prototype.updateCoin = function(coin, increase) {
+    if (this["coin"] == 200)                     // 条件1：恰好 200
+        alert("You really got the golden shark!!!\nthis is your flag1:\nDASCTF{d91c2bd2d78dfc9");
+
+    if (increase) this.coin += coin;
+    else this.coin = coin;
+    if (this.coin > 999999) this.coin = 999999;  // 上限卡在 999999
+
+    if (this["coin"] > 1000000)                  // 条件2：> 1000000
+        alert("You really became a millionaire!!!\n this is your flag2:\n28169f1f35c88c1a2}");
+
+    this.coinNum.setValue(this.coin);
+};
+```
+
+| 条件 | 要求 | 能否自然触发 |
+| --- | --- | --- |
+| `coin == 200` | 恰好 200 | ✅ 玩到 200 |
+| `coin > 1000000` | 大于一百万 | ❌ 上一行压成 999999，永远不成立 |
+
+所以 flag1 能玩出来，flag2 必须改前端。
+
+### 3.flag1：金币恰为 200
+
+`game` 不在 window 上（它在 IIFE 里），直接 `game.player...` 会报 `game is not defined`：
+
+![DevTools 里贴代码](image-115.png)
+
+![Console 报错](image-116.png)
+
+正确姿势是走 Quark 命名空间（`Q` 和 `Quark` 是同一个全局对象）：
+
+```js
+const g = Q.use("fish").game;
+g.player.coin = 200;
+g.player.updateCoin(0, true);      // 命中 coin == 200，弹 alert
+```
+
+![线上实测 flag1](image-117.png)
+
+```text
+You really got the golden shark!!!
+this is your flag1:
+DASCTF{d91c2bd2d78dfc9
+```
+
+### 4.flag2：百万富翁（必须改上限）
+
+```js
+const p = Q.use("fish").game.player;
+
+p.updateCoin = function (c, i) {
+  if (i) this.coin += c; else this.coin = c;
+  if (this.coin > 1000000)
+    alert("You really became a millionaire!!!\n this is your flag2:\n28169f1f35c88c1a2}");
+  this.coinNum.setValue(this.coin);
+};
+
+p.coin = 1000001;
+p.updateCoin(0, true);
+```
+
+![线上实测 flag2](image-118.png)
+
+### 5.两段拼起来
+
+![Flag 拼接](image-119.png)
+
+```text
+flag1: DASCTF{d91c2bd2d78dfc9
+flag2:          28169f1f35c88c1a2}
+──────────────────────────────────
+DASCTF{d91c2bd2d78dfc928169f1f35c88c1a2}
+```
+
+### 6.踩坑
+
+1. **`game is not defined`**：`var game` 在 IIFE 里，只挂到 `Q.use("fish").game`，不在 window。
+2. **flag2 被 999999 卡死**：先把上限压到 999999 再判断 `> 1000000`，条件永不成立，必须覆写 `updateCoin`。
+3. **coin 要“恰好” 200**：`== 200` 不是 `>= 200`，设 201 是拿不到 flag1 的。
