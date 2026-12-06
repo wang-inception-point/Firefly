@@ -22,6 +22,7 @@ image: ./images/cover3.jpg
 <a href="#week4" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">WEEK4</a>
 <a href="#week5" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">WEEK5</a>
 <a href="#week6" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">WEEK6</a>
+<a href="#week-7" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">WEEK7</a>
 </div>
 
 
@@ -90,6 +91,25 @@ image: ./images/cover3.jpg
   - [九.ctfshow web4（Web-文件包含 LFI）](#九ctfshow-web4web-文件包含-lfi)
   - [十.ctfshow web7（Web-SQL注入 UNION 联合注入）](#十ctfshow-web7web-sql注入-union-联合注入)
   - [十一.ctfshow 红包题第六弹（Web-条件竞争 TOCTOU）](#十一ctfshow-红包题第六弹web-条件竞争-toctou)
+- [WEEK7](#week-7)
+  - [XSS专练](#xss专练)
+    - [316](#316)
+    - [317](#317)
+    - [2.payload脚本](#2payload脚本)
+  - [318](#318)
+    - [1.为什么轮到 svg](#1为什么轮到-svg)
+    - [2.payload 与每一段的作用](#2payload-与每一段的作用)
+    - [3.为什么不用 location.href](#3为什么不用-locationhref)
+    - [4.svg 的 onload 和 img 的 onload 不是一回事](#4svg-的-onload-和-img-的-onload-不是一回事)
+    - [5.简记](#5简记)
+  - [319](#319)
+    - [1.先试什么](#1先试什么)
+    - [2.payload 与每一段的作用](#2payload-与每一段的作用-1)
+    - [3.为什么 `<input autofocus onfocus>` 能成](#3为什么-input-autofocus-onfocus-能成)
+    - [4.为什么 `<body onload>` 也能成（这个最容易懵）](#4为什么-body-onload-也能成这个最容易懵)
+    - [5.两个放一起比](#5两个放一起比)
+    - [6.`<img>` 被拦之后怎么换](#6img-被拦之后怎么换)
+    - [7.简记](#7简记-1)
 
 ---
 #  一.CTFshow SQL 
