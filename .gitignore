@@ -50,3 +50,5 @@ package/
 
 # R2 私有模型文件（不推 GitHub）
 r2-upload/
+
+dev.log

