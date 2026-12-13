@@ -1,6 +1,7 @@
 ---
 title: "学习进程报告：8 天从 Linux 命令到 Windows 靶机渗透"
 published: 2026-12-11
+draft: true
 description: "2026-12-04 ～ 12-11 的学习记录：Linux 命令基础、环境配置、信息收集、提权实战与渗透报告输出，含进度条、技能矩阵与下一步计划。"
 category: "学习记录"
 tags: [学习, Kali, 渗透测试, 复盘]
